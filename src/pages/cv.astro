@@ -13,7 +13,7 @@ import siteConfig from '@/site-config'
       <h1 class="text-4xl font-bold mb-4">Shad Mirza</h1>
       <p class="text-xl text-gray-600 dark:text-gray-400 mb-2">Senior Software Engineer II</p>
       <p class="text-lg text-gray-500 dark:text-gray-500 mb-4">
-        DigitalOcean GenAI • AI platforms, observability, agent systems
+        DigitalOcean GenAI • Signals, model routing, GenAI platform
       </p>
 
       <!-- Contact Information -->
@@ -50,7 +50,7 @@ import siteConfig from '@/site-config'
       <h2 class="text-2xl font-bold mb-4 border-b border-gray-300 dark:border-gray-600 pb-2 !mt-0 !mb-4">Summary</h2>
       <p class="text-lg leading-relaxed">
         Senior Software Engineer II at DigitalOcean GenAI (Nov 2025 – Present) with ~8 years across AI platforms,
-        observability, and high-scale product. Currently on agent feedback and evaluation systems; previously AI
+        observability, and high-scale product. Currently on Signals and Model Router Optimization; previously AI
         Platform: day-0 model launches, Unified Batch Inference, and OpenTelemetry/customer metrics from scratch. Before
         that, platform and mobile at Hashnode (130M+ monthly API requests, 160K+ MAUs). Strong focus on ownership,
         reusable tooling, and cross-team delivery.
@@ -65,25 +65,15 @@ import siteConfig from '@/site-config'
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">Frontend Development</h3>
+          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">AI, Agents & Quality</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-            <li>React.js & React Native</li>
-            <li>TypeScript & JavaScript</li>
-            <li>Next.js</li>
-            <li>Redux, MobX, Context API</li>
-            <li>TailwindCSS, Styled Components</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">Backend & APIs</h3>
-          <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-            <li>Node.js & Express.js</li>
-            <li>Go</li>
-            <li>GraphQL & REST APIs</li>
-            <li>Inference / batch job APIs</li>
-            <li>MongoDB, Redis, PostgreSQL</li>
-            <li>Serverless & microservices</li>
+            <li>Signals (agent session observability)</li>
+            <li>Model Router Optimization</li>
+            <li>GenAI platform APIs & model launches</li>
+            <li>Cursor skills & agent DX</li>
+            <li>Jest & React Testing Library</li>
+            <li>Cypress & Playwright</li>
+            <li>TDD practices</li>
           </ul>
         </div>
 
@@ -100,14 +90,25 @@ import siteConfig from '@/site-config'
         </div>
 
         <div>
-          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">AI, Agents & Quality</h3>
+          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">Backend & APIs</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-            <li>GenAI platform APIs & model launches</li>
-            <li>Agent feedback / evaluation loops</li>
-            <li>Cursor skills & agent DX</li>
-            <li>Jest & React Testing Library</li>
-            <li>Cypress & Playwright</li>
-            <li>TDD practices</li>
+            <li>Node.js & Express.js</li>
+            <li>Go</li>
+            <li>GraphQL & REST APIs</li>
+            <li>Inference / batch job APIs</li>
+            <li>MongoDB, Redis, PostgreSQL</li>
+            <li>Serverless & microservices</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold mb-3 !mt-0 !mb-3">Frontend Development</h3>
+          <ul class="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
+            <li>React.js & React Native</li>
+            <li>TypeScript & JavaScript</li>
+            <li>Next.js</li>
+            <li>Redux, MobX, Context API</li>
+            <li>TailwindCSS, Styled Components</li>
           </ul>
         </div>
       </div>
@@ -130,19 +131,20 @@ import siteConfig from '@/site-config'
         </p>
 
         <div class="mb-4">
-          <h4 class="text-lg font-semibold mb-2 !mt-0 !mb-2">Agent feedback & evaluation (current)</h4>
+          <h4 class="text-lg font-semibold mb-2 !mt-0 !mb-2">Signals & Model Router Optimization (current)</h4>
           <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
             <li>
-              Building systems for agent feedback and evaluation: quality signals, tooling, and services that help teams
-              measure and improve agent behavior.
+              Shipped Signals for agentic session observability. Signals watches production agent and inference
+              conversations and flags where users got frustrated, tools failed, or sessions stalled, so customers can
+              find bad sessions without reading every transcript and turn them into evaluations. See the
+              <a href="https://www.digitalocean.com/blog/introducing-signals-and-simulations" target="_blank"
+                >launch post</a
+              >.
             </li>
             <li>
-              Carrying observability learnings into new work: treat telemetry and failure handling as first-class
-              requirements, design for load/backpressure early, and lock auth/access paths before re-platforming.
-            </li>
-            <li>
-              Introduced documentation-first discovery so teams align on written findings before implementation
-              diverges.
+              Built Model Router Optimization. Keeps improving a customer's router from real-world benchmarks so it can
+              match or beat a top model like Opus 5.5 on quality at lower cost. Customers choose the models in their
+              router; we keep the router on par with the best model in that list.
             </li>
           </ul>
         </div>
@@ -155,8 +157,8 @@ import siteConfig from '@/site-config'
               announcement, matching top-tier cloud providers on time-to-market.
             </li>
             <li>
-              Architected and led Unified Batch Inference; built the API server, ran the data migration, integrated the
-              LiteLLM inference proxy, and added JWT auth in a single day to rescue an at-risk launch. Authored the
+              Architected and delivered Unified Batch Inference in record time for high-volume async jobs (catalog
+              enrichment, support triage, content moderation, offline evals) at lower cost than real-time. Authored the
               official
               <a href="https://www.digitalocean.com/blog/introducing-batch-inference" target="_blank"
                 >DigitalOcean launch post</a
@@ -307,7 +309,12 @@ import siteConfig from '@/site-config'
           Built a cross-platform reusable component library and design system for React Native (
           <a href="https://github.com/iamshadmirza/react-native-design-system" target="_blank">RNDS</a>).
         </li>
-        <li>Published author on DigitalOcean, Hashnode Engineering, LogRocket, Soshace, and Alligator.io.</li>
+        <li>
+          Published author on DigitalOcean (<a
+            href="https://www.digitalocean.com/blog/introducing-batch-inference"
+            target="_blank">Batch Inference</a
+          >), Hashnode Engineering, LogRocket, Soshace, and Alligator.io.
+        </li>
       </ul>
     </section>
 
