@@ -6,19 +6,28 @@ import siteConfig from '@/site-config'
 <BaseLayout description={siteConfig.description}>
   <article class="prose">
     <h1 class="text-title">Hi, I'm Shad Mirza</h1>
-    <p class="text-xl text-gray-600 dark:text-gray-400">Senior Software Engineer • DigitalOcean GenAI • ~8 years</p>
+    <p class="text-xl text-gray-600 dark:text-gray-400">Senior Software Engineer II • DigitalOcean GenAI • ~8 years</p>
 
     <p>
-      I build AI platform surfaces, observability, and agent-quality systems at DigitalOcean. Before that I spent years
-      shipping high-scale product and mobile at Hashnode (130M+ monthly API requests, 160K+ MAUs).
+      I build agent-quality signals and inference optimization for model routing at DigitalOcean. Before that I shipped
+      GenAI platform APIs, observability, and high-scale product and mobile at Hashnode (130M+ monthly API requests,
+      160K+ MAUs).
     </p>
 
     <p>
-      <img width="640" height="360" src="/hero.jpg" alt="Shad Mirza - Senior Software Engineer" />
+      <img width="640" height="360" src="/hero.jpg" alt="Shad Mirza - Senior Software Engineer II" />
     </p>
 
     <h2>What I Do</h2>
     <ul>
+      <li>
+        <strong>Agent quality:</strong> Session-level signal reports for long conversations, so a grade matches the session
+        so far, and product counts stay aligned with the latest report
+      </li>
+      <li>
+        <strong>Model routing:</strong> Inference optimization control plane that admits and recovers runs, and turns model
+        evidence into routing recommendations
+      </li>
       <li>
         <strong>GenAI platform:</strong> Product APIs, day-0 model launches, and batch inference for builders on DigitalOcean
       </li>
@@ -27,33 +36,40 @@ import siteConfig from '@/site-config'
         other teams can run without me
       </li>
       <li>
-        <strong>Agent systems:</strong> Agent feedback, evaluation loops, and tooling that help teams measure quality
-      </li>
-      <li>
         <strong>Reusable DX:</strong> Cursor skills and short written docs that turn hard-won ops knowledge into self-serve
         defaults
       </li>
     </ul>
 
-    <h2>Selected Impact</h2>
+    <h2>Impact highlights</h2>
     <ul>
+      <li>
+        Shipped Signals for agentic session observability. Signals watches production agent and inference conversations
+        and flags where users got frustrated, tools failed, or sessions stalled, so customers can find bad sessions
+        without reading every transcript and turn them into evaluations. See the
+        <a href="https://www.digitalocean.com/blog/introducing-signals-and-simulations" target="_blank">launch post</a>
+      </li>
+      <li>
+        Built Model Router Optimization. Keeps improving a customer's router from real-world benchmarks so it can match
+        or beat a top model like Opus 5.5 on quality at lower cost. Customers choose the models in their router; we keep
+        the router on par with the best model in that list
+      </li>
       <li>
         Shipped day-one Claude and OpenAI model integrations within hours of public announcement, matching top-tier
         cloud time-to-market
       </li>
       <li>
-        Architected Unified Batch Inference; built the API server, migration, and LiteLLM proxy integration to rescue an
-        at-risk launch, and wrote the
-        <a href="https://www.digitalocean.com/blog/introducing-batch-inference" target="_blank"
-          >DigitalOcean launch post</a
-        >
+        Architected and delivered Unified Batch Inference in record time. Batch Inference handles high-volume async jobs
+        like catalog enrichment, support ticket triage, content moderation, and offline evals at up to ~50% lower cost
+        than real-time, without competing with production rate limits. More details in the
+        <a href="https://www.digitalocean.com/blog/introducing-batch-inference" target="_blank">launch post I wrote</a>
       </li>
       <li>
-        Built GenAI observability from scratch (OpenTelemetry across clusters, customer metrics/logs), including fixing
-        collector OOMs by tuning batches from 10,000 to 1,000 with memory limiters and retries
+        Integrated observability across all GenAI teams so metrics and logs ship to centralized storage and debugging is
+        easier
       </li>
       <li>
-        Turned multi-hour ops setup into self-serve Cursor skills and playbooks other teams run without me; open-sourced
+        Turned multi-hour ops setup into self-serve playbooks other teams run without me; open-sourced
         <a href="https://github.com/iamshadmirza/to-onepager" target="_blank">to-onepager</a>
       </li>
     </ul>
@@ -61,14 +77,14 @@ import siteConfig from '@/site-config'
     <h2>My Expertise</h2>
     <ul>
       <li>
-        <strong>Platform & APIs:</strong> TypeScript, Go, Node.js, GraphQL, REST, serverless and service-oriented designs
-      </li>
-      <li>
-        <strong>AI platform:</strong> Inference APIs, batch jobs, proxy/auth boundaries, agent feedback and evaluation loops
+        <strong>AI platform:</strong> Inference APIs, batch jobs, proxy/auth boundaries, agent signals, and model routing
       </li>
       <li>
         <strong>Cloud & ops:</strong> Kubernetes/DOKS, OpenTelemetry, AWS (Lambda, API Gateway, Step Functions, EventBridge,
         S3, SQS/SNS), Infrastructure as Code (SST, CDK)
+      </li>
+      <li>
+        <strong>Platform & APIs:</strong> TypeScript, Go, Node.js, GraphQL, REST, serverless and service-oriented designs
       </li>
       <li>
         <strong>Product surfaces:</strong> React, React Native, Next.js, CI/CD, TDD
@@ -77,9 +93,10 @@ import siteConfig from '@/site-config'
 
     <h2>Recent Experience</h2>
     <p>
-      Currently a <strong>Senior Software Engineer</strong> at DigitalOcean GenAI (since Nov 2025): AI Platform first, then
-      agent feedback and evaluation. I ship platform APIs customers can use on day one, make GenAI clusters observable under
-      load, and build the loops that measure agent quality.
+      Currently a <strong>Senior Software Engineer II</strong> at DigitalOcean GenAI (since Nov 2025). Now on agent quality
+      and inference optimization for model routing: session-level signal reports, and the control plane that admits, recovers,
+      and recommends routing runs. Before that, on AI Platform: day-one model APIs, batch inference, and GenAI observability
+      under load.
     </p>
 
     <p>

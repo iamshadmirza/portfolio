@@ -1,12 +1,12 @@
 export const siteConfig = {
   author: 'Shad Mirza',
-  title: 'Shad Mirza - Senior Software Engineer',
-  subtitle: 'Senior Software Engineer',
+  title: 'Shad Mirza - Senior Software Engineer II',
+  subtitle: 'Senior Software Engineer II',
   description:
-    'Senior Software Engineer at DigitalOcean GenAI. AI platforms, observability, agent systems, and previously high-scale product at Hashnode.',
+    'Senior Software Engineer II at DigitalOcean GenAI. AI platforms, observability, agent systems, and previously high-scale product at Hashnode.',
   image: {
     src: '/hero.jpg',
-    alt: 'Shad Mirza - Senior Software Engineer',
+    alt: 'Shad Mirza - Senior Software Engineer II',
   },
   email: 'iamshadmirza@gmail.com',
   socialLinks: [

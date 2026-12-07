@@ -17,8 +17,7 @@ import { getLinkTarget } from '@/utils/link'
       </template>
     </div>
     <div flex>
-      <span op-70>&nbsp;&nbsp;&copy;&nbsp;{{ new Date().getFullYear() }}&nbsp;&nbsp;{{ siteConfig.author
-      }}'s portfolio.</span>
+      <span op-70>&nbsp;&nbsp;&copy;&nbsp;{{ new Date().getFullYear() }}&nbsp;&nbsp;Shad's Corner.</span>
     </div>
   </footer>
 </template>
