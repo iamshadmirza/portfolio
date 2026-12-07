@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { Picture } from 'astro:assets'
+import { render } from 'astro:content'
 import siteConfig from '@/site-config'
 import { type CollectionPosts } from '@/types'
 import { getPosts } from '@/utils/posts'
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
   const posts = await getPosts()
   return posts.map((post) => {
     return {
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: {
         post,
       },
@@ -22,7 +23,7 @@ type Props = { post: CollectionPosts }
 const { post } = Astro.props
 const { title, cover, description, date, duration, tag, canonical } = post.data
 
-const { Content } = await post.render()
+const { Content } = await render(post)
 
 function getDate(date: string) {
   const d = new Date(date)

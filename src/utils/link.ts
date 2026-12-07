@@ -1,5 +1,7 @@
 export function getLinkTarget(link: string) {
-  return link.includes('http') ? '_blank' : '_self'
+  return link.includes('http')
+    ? '_blank'
+    : '_self'
 }
 
 export function isExternalLink(link: string) {

@@ -13,7 +13,9 @@ const socialLinks = computed(() => {
       return link
     }
     else if (link.header && typeof link.header === 'string') {
-      link.icon = link.header.includes('i-') ? link.header : link.icon
+      link.icon = link.header.includes('i-')
+        ? link.header
+        : link.icon
       return link
     }
     else {

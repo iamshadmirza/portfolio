@@ -45,7 +45,10 @@ export default defineConfig({
       },
     }),
   ],
-  transformers: [transformerDirectives(), transformerVariantGroup()],
+  transformers: [
+    transformerDirectives(),
+    transformerVariantGroup(),
+  ],
   safelist: [
     'i-ri-file-list-2-line',
     'i-carbon-campsite',
