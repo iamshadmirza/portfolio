@@ -38,9 +38,14 @@ export default defineConfig({
   ],
   markdown: {
     // Astro 7 defaults to Sätteri, which does not run rehype plugins.
-    // Opt into unified so rehype-mermaid can turn ```mermaid fences into SVG.
+    // Leave ```mermaid as <pre class="mermaid">; render in the browser (no Playwright on Vercel).
     processor: unified({
-      rehypePlugins: [rehypeMermaid],
+      rehypePlugins: [
+        [
+          rehypeMermaid,
+          { strategy: 'pre-mermaid' },
+        ],
+      ],
     }),
     syntaxHighlight: {
       type: 'shiki',

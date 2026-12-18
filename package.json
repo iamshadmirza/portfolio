@@ -34,6 +34,7 @@
     "@unocss/astro": "66.14.0",
     "@unocss/reset": "66.14.0",
     "astro": "7.4.14",
+    "mermaid": "^13.0.0",
     "nprogress": "^0.2.0",
     "playwright": "^1.66.1",
     "rehype-mermaid": "^3.0.0",
