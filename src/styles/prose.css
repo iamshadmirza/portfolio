@@ -240,16 +240,39 @@
   border: 1px solid rgba(125, 125, 125, 0.25);
   background-color: rgba(125, 125, 125, 0.06);
 }
-.dark .prose svg[id^='mermaid'] {
+.dark .prose svg[id^='mermaid'],
+.dark .prose svg.mermaid {
   border-color: rgba(125, 125, 125, 0.35);
   background-color: #161b22;
+  /* Mermaid 13 reads these CSS variables for text, edges, and arrowheads. */
+  --mermaid-mainBkg: #21262d;
+  --mermaid-nodeBorder: #8b949e;
+  --mermaid-primaryBorderColor: #8b949e;
+  --mermaid-nodeTextColor: #e6edf3;
+  --mermaid-lineColor: #8b949e;
+  --mermaid-arrowheadColor: #8b949e;
+  --mermaid-background: #161b22;
+  --_mb: #21262d;
+  --_nb: #8b949e;
+  --_pb: #8b949e;
+  --_nt: #e6edf3;
+  --_l: #8b949e;
+  --_ah: #8b949e;
+  --_bg: #161b22;
+  --_el: #21262d;
+  --_fel: #e6edf3;
 }
 .dark .prose svg[id^='mermaid'] .node rect,
 .dark .prose svg[id^='mermaid'] .node polygon,
-.dark .prose svg[id^='mermaid'] .node circle {
+.dark .prose svg[id^='mermaid'] .node circle,
+.dark .prose svg.mermaid .node rect,
+.dark .prose svg.mermaid .node polygon,
+.dark .prose svg.mermaid .node circle {
   fill: #21262d !important;
   stroke: #8b949e !important;
 }
+.dark .prose svg[id^='mermaid'] text,
+.dark .prose svg.mermaid text,
 .dark .prose svg[id^='mermaid'] .nodeLabel,
 .dark .prose svg[id^='mermaid'] .nodeLabel span,
 .dark .prose svg[id^='mermaid'] .nodeLabel p,
@@ -261,17 +284,23 @@
   fill: #e6edf3 !important;
   background-color: transparent !important;
 }
-.dark .prose svg[id^='mermaid'] .labelBkg {
+.dark .prose svg[id^='mermaid'] .labelBkg,
+.dark .prose svg.mermaid .labelBkg {
   background-color: #21262d !important;
   color: #e6edf3 !important;
 }
 .dark .prose svg[id^='mermaid'] .edgePath path,
 .dark .prose svg[id^='mermaid'] .flowchart-link,
-.dark .prose svg[id^='mermaid'] path.path {
+.dark .prose svg[id^='mermaid'] path.path,
+.dark .prose svg.mermaid .edgePath path,
+.dark .prose svg.mermaid path {
   stroke: #8b949e !important;
 }
 .dark .prose svg[id^='mermaid'] marker path,
-.dark .prose svg[id^='mermaid'] .arrowheadPath {
+.dark .prose svg[id^='mermaid'] .arrowheadPath,
+.dark .prose svg[id^='mermaid'] .marker,
+.dark .prose svg.mermaid marker path,
+.dark .prose svg.mermaid .marker {
   fill: #8b949e !important;
   stroke: #8b949e !important;
 }
