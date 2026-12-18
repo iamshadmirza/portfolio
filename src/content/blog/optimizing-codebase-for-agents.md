@@ -11,7 +11,7 @@ You prompt a coding agent. It invents an approach. It implements that approach i
 
 That is the failure mode this article is about.
 
-**Optimizing a codebase for agents** means encoding human judgment as **artifacts** in the repo so the human and the coding agent share understanding *before* the implementation turn. When a human prompts an LLM against an empty or thin repo, the model has only its pretraining and the prompt. So it invents: where modules live, what words mean, which folders are fair game, what a good test looks like, how errors cross a boundary. The implementation is then a black box relative to your intent. You did not agree on the approach. You only got an approach.
+**Optimizing a codebase for agents** means encoding human judgment as **artifacts** in the repo so the human and the coding agent share understanding *before* the agent writes code. When a human prompts an LLM against an empty or thin repo, the model has only its pretraining and the prompt. So it invents: where modules live, what words mean, which folders are fair game, what a good test looks like, how errors cross a boundary. The implementation is then a black box relative to your intent. You did not agree on the approach. You only got an approach.
 
 The fix is not a cleverer prompt. The fix is a codebase that already carries the approach as files a cold agent can open.
 
@@ -19,13 +19,13 @@ The fix is not a cleverer prompt. The fix is a codebase that already carries the
 
 * **Artifacts** are the repo-resident files and enforced shapes (a `GLOSSARY.md`, a test-writing doc, a runbook, entry-point rules in config).
 * **Primitives** are the ten categories of artifact this article names.
-* **Guidelines** and **rules** are kinds of content inside those artifacts (review criteria, architecture rules, package entry-point rules), not synonyms for the whole set.
+* **Guidelines** and **rules** are kinds of content inside those artifacts (review criteria, architecture rules, package entry-point rules).
 
 Put those artifacts **in the tree**. A prompted agent reads them (directly, or via `AGENTS.md` / `CLAUDE.md` pointers) and inherits how and where to implement. Human and agent then work from the same files: same words, same bounds, same seams, same "why we did it this way." Shared understanding is not a vibe in the chat. It is human judgment encoded as artifacts.
 
-This article is about those **end-state artifacts**. The sessions that produce them matter in practice. They are out of scope here. If it only lives in a session, it is not an artifact yet.
+This article is about those **end-state artifacts**. If it only lives in a session, it is not an artifact yet.
 
-At volume, the human's durable job is to refine the artifacts. The agent reads them, implements within them, and reviews against the guidelines they contain. Spot-checking a diff still happens; it is not the scalability story.
+At volume, the human refines the artifacts. The agent reads them, implements within them, and reviews against the guidelines they contain. Spot-checking a diff still happens; that is not how this scales.
 
 > **I needed a repo that teaches the next agent the same judgment I would teach a new teammate, without inventing a parallel design in the black box of a single prompt.**
 
@@ -37,11 +37,9 @@ flowchart LR
   D -.->|human refines| B
 ```
 
-The loop closes when the human refines the artifacts and the next prompt starts from that shared layer instead of a fresh invention.
-
 ## The ten primitives
 
-Each **primitive** is a category of **artifact** that should exist in the repo. Together they encode the approach and stop the agent learning the wrong thing from silence, stale signal, or contradiction.
+Each **primitive** is a category of **artifact** that should exist in the repo. Together they encode the approach so the agent does not learn the wrong thing from an empty or stale tree.
 
 ### 1. Shared vocabulary
 
@@ -60,7 +58,7 @@ Merge do-not-touch zones, package entry-point rules, **registration paths**, and
 
 * **Do-not-touch zones:** generated, vendored, or otherwise off-limits trees, named so the agent does not "improve" them.
 * **Package entry-point rules:** outsiders import only package root entry points; subfolders are private. Prefer tooling that enforces this (dependency cruiser or equivalent) so the bound is not a polite comment.
-* **Registration paths:** where new activities, handlers, workflows, or entry points must be wired (for example a central registry, stage order, worker registration). Agents see usage; they cannot infer registration from one call site.
+* **Registration paths:** where new handlers or entry points must be wired (for example a central registry or stage order). Agents see usage; they cannot infer registration from one call site.
 * **File- and module-level prohibitions:** state the ban as a concrete path or import rule (this module only; do not place the public HTTP entry point in this package), not only a conceptual zone. Conceptual "don't touch the control plane" still leaves the agent guessing which files count.
 
 Silence here is permission. An unbounded agent will edit generated code, deep-import internals, skip registration, and learn that private folders are public. Explicit bounds stop that lesson.
@@ -71,7 +69,7 @@ Comments in an agent-optimized repo answer: *why is this here, and what must a f
 
 Behavior comments go stale the moment the code moves. The agent then learns a lie: the comment says X, the code does Y, and the model will reconcile that by inventing a third story. Intent comments age better. They teach judgment without becoming a second, drifting source of truth.
 
-### 4. Anti-patterns that stop wrong learning (written as positive guardrails)
+### 4. Anti-patterns that stop wrong learning
 
 Keep a short, living artifact: a catalog of signals that teach the agent the wrong lesson, phrased as the **target behavior**, not a ban list. Ban lists keep the forbidden pattern in context; positive guardrails state what good looks like.
 
@@ -82,7 +80,7 @@ The catalog should at least cover:
 * **Misleading names** that hide what a type or function actually does
 * **Wrong-contract tests** (coupled to internals, tautological, or mock-drifted)
 * **Folder structures that imply dead patterns** (layouts that advertise an architecture you abandoned)
-* **Hidden implementation layers** that own real behavior off the architecture diagram (retry stores, journals, leases). If the diagram labels a stage but retries live elsewhere, silence teaches the agent to "fix" the stage body. Name the layer as a positive guardrail: document where that behavior lives and what good edits look like there.
+* **Hidden implementation layers** that own real behavior off the architecture diagram (journals, locks, backoff held elsewhere). If the diagram labels a stage but the real behavior lives elsewhere, silence teaches the agent to "fix" the stage body. Name the layer as a positive guardrail: document where that behavior lives and what good edits look like there.
 
 Agents learn from whatever looks authoritative. If the wrong thing looks live, or the right layer is invisible, they will extend the wrong lesson. Removing, labeling, or documenting that signal is how you stop it.
 
@@ -114,7 +112,7 @@ If every module invents its own error shape, the agent invents a twelfth. Conven
 
 A runbook artifact the agent can follow the way a human would verify the system: which endpoints to hit, which UI to spin up, which fixtures matter, and what a **passing run** looks like.
 
-Without it, "test it" means whatever the model imagines counts as green. With it, agent and human share the same bar encoded in the tree. That bar is an artifact, not a remembered ritual.
+Without it, "test it" means whatever the model imagines counts as green. With it, agent and human share the same bar encoded in the tree.
 
 ### 10. Environment-as-truth
 
@@ -124,27 +122,23 @@ Stale caches are how agents learn last year's commands and last quarter's layout
 
 ## What this is not
 
-This is not a session playbook. Sessions can produce artifacts; the **primitive** is the category, and the **artifact** is what lives in the tree.
-
-This is also not "paste a longer system prompt." Always-on dumps in `AGENTS.md` that restate the environment or bury judgment behind sprawl recreate the black box at doc scale. Prefer short **pointers** to the artifacts named by the ten primitives above.
+This is not "paste a longer system prompt." Always-on dumps in `AGENTS.md` that restate the environment or bury judgment behind sprawl recreate the black box at doc scale. Prefer short **pointers** to the artifacts named by the ten primitives above.
 
 ## Adoption
 
-Putting the primitives into a real tree clarifies what must live in the repo, not only in someone's head.
+Put the primitives in a real package.
 
-* **Entry point first.** A short agent-facing file at the package root names which docs to read before editing, and leads with a maintenance practice: update the matching doc in the same change as the code; if a term or flow is removed, remove it from the docs too.
-* **Verify diagrams against the live system.** An architecture diagram copied from an older source can be stale. Check it against the running codebase before publishing it as agent-facing truth. Freshness beats a prettier incomplete picture.
-* **Removed components stay removed from docs.** If a piece of the system is gone, it must not appear in agent-facing diagrams or glossary entries, including entries that only mention it to say it was removed while still teaching the old name.
+* **Entry point first.** A short agent-facing file at the package root names which docs to read before editing, and the rule is: update the matching doc in the same change as the code; if a term or flow is removed, remove it from the docs too.
+* **Verify diagrams against the live system.** An architecture diagram copied from an older source can be stale. Check it against the running codebase before publishing it as agent-facing truth. Prefer a correct diagram over a prettier stale one.
+* **Removed components stay removed from docs.** If a piece of the system is gone, it must not appear in agent-facing diagrams or glossary entries.
 * **Ownership boundaries must match reality.** When responsibility between services has shifted, agent docs must say who owns what now. Stale ownership sends the agent to the wrong tree.
-* **Glossary needs a code cross-check.** Entries that contradict live code or the current diagram should be dropped. A glossary is shared vocabulary for the system as it is, not as an older note described it.
+* **Glossary needs a code cross-check.** Entries that contradict live code or the current diagram should be dropped. A glossary is shared vocabulary for the system as it is.
 * **One docs home.** Agent-facing material lives under a single `docs/` folder. The package root keeps only the agent entry file and a thin README with one link to that folder.
-* **Test docs match the suite you already have.** The test-writing artifact points at the existing local style in tree (seam guards, stubbed boundaries) instead of inventing a second house style.
-
-**Three of the ten primitives got broader so the destination stays actionable.** Shared vocabulary expects concrete file paths beside concepts. Anti-patterns call out hidden layers that own real behavior off the diagram. Bounding covers registration locations and file-level bans, not only conceptual zones. Same ten primitives; wider coverage so an agent can open the right file without inventing a parallel map.
+* **Test docs match the suite you already have.** The test-writing artifact points at how you already stub boundaries and guard seams, instead of inventing a second house style.
 
 ## Takeaway
 
-When a human prompts an LLM, the default is invention inside a black box. Encode judgment as repo artifacts (the ten primitives above) so the agent reads the approach instead of inventing one. The human refines those artifacts; the agent implements and reviews within them. Optimize the codebase by leaving shared understanding as files and enforced shapes the next agent can open cold.
+Encode judgment as repo artifacts (the ten primitives above) so the agent reads the approach instead of inventing one. The human refines those artifacts; the agent implements and reviews within them. Leave shared understanding as files the next agent can open cold.
 
 This article builds on [Matt Pocock](https://www.aihero.dev/)'s work on agents and shared understanding. A lot of the foundation here is his thinking carried forward.
 
