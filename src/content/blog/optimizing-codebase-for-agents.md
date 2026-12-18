@@ -2,9 +2,9 @@
 title: "Optimizing a Codebase for Agents"
 description: "Shared understanding between human and coding agent lives in the repo: human judgment encoded as durable artifacts so the agent does not invent the approach."
 date: 2026-12-18
-tag: agents, codebase, cursor, developer-experience
+tag: agents, codebase, developer-experience
 canonical: https://iamshadmirza.com/posts/optimizing-codebase-for-agents
-draft: true
+draft: false
 ---
 
 You prompt a coding agent. It invents an approach. It implements that approach in a black box. You review a diff that somehow "works," and you realize the model never shared your judgment. It guessed a shape, a seam, a name, a test style, and a place to put the change. Sometimes the guess is fine. Often it is not, and you spend the next hour teaching the agent what the codebase already knew in someone's head.
