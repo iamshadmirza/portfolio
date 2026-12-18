@@ -51,7 +51,7 @@ That is what a thin codebase looks like under an agent. Without a shared bar for
 
 Another failure mode showed up once the architecture artifact was in front of me: **multiple truths for one system**. The same check lived in several modules. Every update had to land everywhere. Miss one copy and the agent is already lost: understanding one path is hard enough without three slightly different versions of the same gate. The artifact made that duplication visible. Chat never did. Until then, changes were not predictable: the agent drifted edits across files and recreated the same gate again.
 
-If either of these is showing up on your team, the rest of this article is what I put in the tree to get out.
+Those are two failure modes I hit. There are more. If any of this is showing up on your team, the rest of this article is what I put in the tree to get out.
 
 ## The ten primitives
 
@@ -138,31 +138,16 @@ Stale caches are how agents learn last year's commands and last quarter's layout
 
 ## What showed up when I put them in a real package
 
-Both failure modes above stopped when the right artifact lived in the tree. Different surfaces; same idea: stop inventing a substitute.
-
-* **Coverage / review gap.** Closed in one file, reopened in a sibling, until test-writing docs and review guidelines named the shared cause and the bar.
-* **Wrong file for a known concern.** Agent described the flow, opened a neighbor, until a where-to-edit map named the concrete path beside the concept.
-* **Stale picture of the system.** Agent planned against retired pieces still drawn as live, until the architecture diagram matched the running tree and removed pieces stayed removed.
-* **Dead names in the glossary.** Parallel language for things the code no longer had, until entries were cross-checked against live code and dropped when they contradicted it.
-* **Ownership that had moved.** Agent edited the old tree after responsibility shifted, until agent-facing docs said who owns what now.
-* **Hidden layer off the labeled box.** Agent "fixed" the stage body while real behavior lived elsewhere, until that layer was named as a positive guardrail.
-* **Multiple truths.** Same gate as above: architecture artifact made the copies visible; extract to one shared module. After that, the agent could follow one truth and changes got predictable.
-
-Entry point still comes first: a short agent-facing file that says which artifacts to read, and the rule that the matching artifact updates in the same change as the code. One docs home under `docs/` keeps those artifacts findable. None of that is the fix by itself. The fix is that each surface above stops inventing a substitute once its artifact exists.
-
-## Before / after signals
-
-I did not run a formal experiment. I watched those failure modes change once the artifacts existed, on coverage gaps first, then on files, diagrams, names, ownership, hidden layers, and the duplicated gate above.
+The failure modes I had been struggling with stopped when the right artifact lived in the tree. Different surfaces; same idea: stop inventing a substitute. I did not run a formal experiment. I watched the before and after change once those artifacts existed.
 
 | Signal | Before | After |
 | --- | --- | --- |
 | Fix whack-a-mole | Each commit closed one gap, opened a sibling miss | Shared cause fixed once; test and review bar in the tree |
 | Wrong file for a known concern | Agent described the flow, opened a sibling | Where-to-edit map named the path |
-| Stale picture of the system | Diagram still taught removed pieces | Diagram verified against the live tree; removed pieces gone |
-| Dead glossary names | Agents reused retired terms in diffs and chat | Glossary cross-checked against code; dead entries dropped |
-| Ownership misses | Agent edited the old tree after ownership moved | Docs named current ownership; misses dropped |
-| Hidden layer | Agent "fixed" the labeled module; behavior lived elsewhere | Off-diagram layer named; edits hit the right place |
-| Multiple truths | Same check, many modules | One shared module |
+| Multiple truths | Same check, many modules | One shared module; tested and maintained once. After that, the agent could follow one truth and changes got predictable |
+| Stale picture of the system | Diagram still taught removed pieces | Diagram verified against the live tree |
+
+Entry point still comes first: a short agent-facing file that says which artifacts to read, and the rule that the matching artifact updates in the same change as the code. One docs home under `docs/` keeps those artifacts findable. None of that is the fix by itself. The fix is that each surface above stops inventing a substitute once its artifact exists.
 
 At volume, the human refines those artifacts. The agent reads them, implements within them, and reviews against them. Spot-checking a diff still happens; that is not how this scales.
 
