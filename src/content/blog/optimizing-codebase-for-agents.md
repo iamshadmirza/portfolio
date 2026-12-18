@@ -151,6 +151,10 @@ Entry point still comes first: a short agent-facing file that says which artifac
 
 At volume, the human refines those artifacts. The agent reads them, implements within them, and reviews against them. Spot-checking a diff still happens; that is not how this scales.
 
+## Reference repo
+
+A live package that carries these primitives sits at [iamshadmirza/codebase-for-agents](https://github.com/iamshadmirza/codebase-for-agents). Hand an agent this article and that repo when you want it to restructure another tree the same way: start at `AGENTS.md`, walk `TOUR.md`, then mirror the `docs/` artifacts and the one-shared-gate shape into your codebase.
+
 ## Takeaway
 
 Encode judgment as repo artifacts (the ten primitives above) so the agent reads the approach instead of inventing one. I learned that on a real package when every fix just moved the bug to a sibling file, and when the same check lived in three modules until the architecture artifact made one truth obvious. The human refines the artifacts; the agent implements and reviews within them. Leave shared understanding as files the next agent can open cold.
