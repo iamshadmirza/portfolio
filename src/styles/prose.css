@@ -3,11 +3,13 @@
   line-height: 1.75;
 }
 .dark .prose {
-  --un-prose-body: #bbb;
+  --un-prose-body: #d0d0d0;
   --un-prose-headings: #fff;
   --un-prose-bold: #fff;
   --un-prose-counters: #9ca3af;
-  --un-prose-quotes: #bbb;
+  --un-prose-quotes: #d0d0d0;
+  --un-prose-code: #e5e7eb;
+  --un-prose-pre-code: #e5e7eb;
 }
 .prose a {
   --at-apply: prose-link;
@@ -60,12 +62,15 @@
 .prose ul > li::before {
   content: '';
   position: absolute;
-  background-color: #d1d5db;
+  background-color: #6b7280;
   border-radius: 50%;
   width: 0.375em;
   height: 0.375em;
   top: calc(0.875em - 0.1875em);
   left: 0.25em;
+}
+.dark .prose ul > li::before {
+  background-color: #9ca3af;
 }
 .prose hr {
   border-color: rgba(125, 125, 125, 0.3);
@@ -110,7 +115,9 @@
   margin-top: 1.6em;
   margin-bottom: 0.6em;
   line-height: 1.6;
-  opacity: 0.7;
+}
+.dark .prose h3 {
+  color: var(--un-prose-headings);
 }
 .prose h4 {
   color: inherit;
@@ -137,6 +144,9 @@
 }
 .prose a code {
   color: #111827;
+}
+.dark .prose a code {
+  color: var(--un-prose-code);
 }
 .prose pre {
   color: #e5e7eb;
@@ -209,6 +219,52 @@
 .prose img {
   margin-top: 2em;
   margin-bottom: 2em;
+}
+.prose svg[id^='mermaid'] {
+  display: block;
+  margin-top: 2em;
+  margin-bottom: 2em;
+  max-width: 100%;
+  height: auto;
+  padding: 1em 1.25em;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(125, 125, 125, 0.25);
+  background-color: rgba(125, 125, 125, 0.06);
+}
+.dark .prose svg[id^='mermaid'] {
+  border-color: rgba(125, 125, 125, 0.35);
+  background-color: #161b22;
+}
+.dark .prose svg[id^='mermaid'] .node rect,
+.dark .prose svg[id^='mermaid'] .node polygon,
+.dark .prose svg[id^='mermaid'] .node circle {
+  fill: #21262d !important;
+  stroke: #8b949e !important;
+}
+.dark .prose svg[id^='mermaid'] .nodeLabel,
+.dark .prose svg[id^='mermaid'] .nodeLabel span,
+.dark .prose svg[id^='mermaid'] .nodeLabel p,
+.dark .prose svg[id^='mermaid'] .label,
+.dark .prose svg[id^='mermaid'] .edgeLabel,
+.dark .prose svg[id^='mermaid'] .edgeLabel span,
+.dark .prose svg[id^='mermaid'] .edgeLabel p {
+  color: #e6edf3 !important;
+  fill: #e6edf3 !important;
+  background-color: transparent !important;
+}
+.dark .prose svg[id^='mermaid'] .labelBkg {
+  background-color: #21262d !important;
+  color: #e6edf3 !important;
+}
+.dark .prose svg[id^='mermaid'] .edgePath path,
+.dark .prose svg[id^='mermaid'] .flowchart-link,
+.dark .prose svg[id^='mermaid'] path.path {
+  stroke: #8b949e !important;
+}
+.dark .prose svg[id^='mermaid'] marker path,
+.dark .prose svg[id^='mermaid'] .arrowheadPath {
+  fill: #8b949e !important;
+  stroke: #8b949e !important;
 }
 .prose video {
   margin-top: 2em;
