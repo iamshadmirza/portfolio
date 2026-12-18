@@ -49,7 +49,7 @@ An agent would close a coverage gap or a review finding in one file. The next co
 
 That is what a thin codebase looks like under an agent. Without a shared bar for tests and review, and without seams named so the next edit lands in one place, every prompt becomes another mole. The invent-an-approach failure mode above is how you get there. Whack-a-mole is how you notice you arrived.
 
-Another failure mode showed up once the architecture artifact was in front of me: **multiple truths for one system**. The same check lived in several modules. Every update had to land everywhere. Miss one copy and the agent is already lost: understanding one path is hard enough without three slightly different versions of the same gate. The artifact made that duplication visible. Chat never did. After it existed, the agent could follow one truth and changes got predictable. Without it, the agent drifted edits across files and recreated the same gate again.
+Another failure mode showed up once the architecture artifact was in front of me: **multiple truths for one system**. The same check lived in several modules. Every update had to land everywhere. Miss one copy and the agent is already lost: understanding one path is hard enough without three slightly different versions of the same gate. The artifact made that duplication visible. Chat never did. Until then, changes were not predictable: the agent drifted edits across files and recreated the same gate again.
 
 If either of these is showing up on your team, the rest of this article is what I put in the tree to get out.
 
@@ -146,7 +146,7 @@ Both failure modes above stopped when the right artifact lived in the tree. Diff
 * **Dead names in the glossary.** Parallel language for things the code no longer had, until entries were cross-checked against live code and dropped when they contradicted it.
 * **Ownership that had moved.** Agent edited the old tree after responsibility shifted, until agent-facing docs said who owns what now.
 * **Hidden layer off the labeled box.** Agent "fixed" the stage body while real behavior lived elsewhere, until that layer was named as a positive guardrail.
-* **Multiple truths.** Same gate as above: architecture artifact made the copies visible; extract to one shared module.
+* **Multiple truths.** Same gate as above: architecture artifact made the copies visible; extract to one shared module. After that, the agent could follow one truth and changes got predictable.
 
 Entry point still comes first: a short agent-facing file that says which artifacts to read, and the rule that the matching artifact updates in the same change as the code. One docs home under `docs/` keeps those artifacts findable. None of that is the fix by itself. The fix is that each surface above stops inventing a substitute once its artifact exists.
 
