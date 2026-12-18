@@ -153,7 +153,7 @@ At volume, the human refines those artifacts. The agent reads them, implements w
 
 ## Reference repo
 
-A live package that carries these primitives sits at [iamshadmirza/codebase-for-agents](https://github.com/iamshadmirza/codebase-for-agents). Hand an agent this article and that repo when you want it to restructure another tree the same way: start at `AGENTS.md`, walk `TOUR.md`, then mirror the `docs/` artifacts and the one-shared-gate shape into your codebase.
+A live package that carries these primitives sits at [iamshadmirza/codebase-for-agents](https://github.com/iamshadmirza/codebase-for-agents). That repo links back here from its README and `AGENTS.md`. Hand an agent this article and that tree when you want it to restructure another codebase the same way: start at `AGENTS.md`, walk `TOUR.md`, then mirror the `docs/` artifacts (context, tests, review, anti-patterns, ADRs) and the one-shared-gate shape into your codebase.
 
 ## Takeaway
 
